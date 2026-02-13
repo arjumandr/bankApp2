@@ -2,7 +2,7 @@ package com.bankApp.service;
 
 import java.util.ArrayList;
 import java.util.List;
-
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -18,15 +18,18 @@ import jakarta.transaction.Transactional;
 @Service
 @Transactional
 public class ClerkServiceImpl implements ClerkService{
+
+    private final CommandLineRunner loadData;
 	
 	private ClerkDao clerkDao;
 	private ManagerService managerService;
     private final PasswordEncoder passwordEncoder;
 	
-	public ClerkServiceImpl(ClerkDao clerkDao, ManagerService managerService, PasswordEncoder passwordEncoder) {
+	public ClerkServiceImpl(ClerkDao clerkDao, ManagerService managerService, PasswordEncoder passwordEncoder, CommandLineRunner loadData) {
 		this.clerkDao = clerkDao;
 		this.managerService = managerService;
 		this.passwordEncoder=  passwordEncoder;
+		this.loadData = loadData;
 	}
 
 	@Override
@@ -38,7 +41,9 @@ public class ClerkServiceImpl implements ClerkService{
 //		}
 		return clerkDao.getById(id);
 	}
-
+	public Clerk getByUserName(String name) {
+		return clerkDao.getByUserName(name);
+	}
 	@Override
 	public List<Clerk> getAll() {
 		return clerkDao.getAll();
@@ -50,7 +55,7 @@ public class ClerkServiceImpl implements ClerkService{
 	    	Manager manager = managerService.getById(clerkreq.managerId);
 	    	String encodedPass = passwordEncoder.encode(clerkreq.password);
 		    Clerk clerk = new Clerk();
-		    clerk.setClerkName(clerkreq.clerkName);
+		    clerk.setName(clerkreq.clerkName);
 		    clerk.setManager(manager);
 		    clerk.setTransactions(new ArrayList<>());
 		    clerk.setPassword(encodedPass);

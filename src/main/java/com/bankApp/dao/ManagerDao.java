@@ -12,5 +12,6 @@ public interface ManagerDao {
 	void addManager(Manager manager);
 	void deleteManager(Integer id);
 	void updateManager(Manager manager);
+	public Manager getByUserName(String name) ;
 	Optional<Manager> findByManagerEmail(String username);
 }

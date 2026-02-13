@@ -41,7 +41,7 @@ public class AccountController {
 	
 	@PostMapping(path = "addAccount")
 	public void addAccount(@RequestBody Account account) {
-//		System.out.println("add account controller method called");
+		System.out.println("add account controller method called");
 		accountService.addAccount(account);
 	}
 	

@@ -94,5 +94,8 @@ public class Account {
 	    
 	    return tx;	
 	}
+	public void setManager(Manager mgr) {
+		this.manager = mgr;
+	}
 
 }

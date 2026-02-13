@@ -9,6 +9,7 @@ import com.bankApp.entities.Clerk;
 import com.bankApp.exceptions.BankEmployeeNotFoundException;
 
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.PersistenceException;
 
@@ -25,6 +26,19 @@ public class ClerkDaoImpl implements ClerkDao {
 		}
 		return clerk;
 	}
+	@Override
+	public Clerk getByUserName(String username) {
+
+	    String jpql = "SELECT c FROM Clerk c WHERE c.name= :username";
+
+	    try {
+	        return em.createQuery(jpql, Clerk.class)
+	                .setParameter("username", username)
+	                .getSingleResult();
+	    } catch (NoResultException e) {
+	        return null;
+	    }
+	}
 
 	@Override
 	public List<Clerk> getAll() {
@@ -36,7 +50,9 @@ public class ClerkDaoImpl implements ClerkDao {
 		try {
 			em.persist(clerk);
 		} catch(PersistenceException e) {
-			System.out.println("Need to handle gracefully.");
+			e.printStackTrace();
+			throw e;
+//			System.out.println("Need to handle gracefully. Issue creating clerk entity	");
 		}
 	}
 
@@ -60,12 +76,12 @@ public class ClerkDaoImpl implements ClerkDao {
 //			throw new BankEmployeeNotFoundException("Clerk not found.");
 //		}
 
-		Clerk existing = em.find(Clerk.class, clerk.getClerkId());
+		Clerk existing = em.find(Clerk.class, clerk.getId());
 		if(existing == null) {
 			throw new BankEmployeeNotFoundException("Clerk not found.");
 		}
-		if(clerk.getClerkName() != null) {
-			existing.setClerkName(clerk.getClerkName());
+		if(clerk.getName() != null) {
+			existing.setName(clerk.getName());
 		}		
 	}
 

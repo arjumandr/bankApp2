@@ -74,7 +74,7 @@ public class TransactionServiceImpl implements TransactionService{
 	    	    tx.getTransactionType(),
 	    	    fromAccId,
 	    	    toAccId,
-	    	    clerk.getClerkId()
+	    	    clerk.getId()
 	    );
 	}
 
@@ -95,7 +95,7 @@ public class TransactionServiceImpl implements TransactionService{
 	    	    tx.getStatus(),
 	    	    tx.getTransactionType(),
 	    	    accId,
-	    	    clerk.getClerkId()
+	    	    clerk.getId()
 	    );
 	}
 	
@@ -125,7 +125,7 @@ public class TransactionServiceImpl implements TransactionService{
 	    	    tx.getStatus(),
 	    	    tx.getTransactionType(),
 	    	    accId,
-	    	    clerk.getClerkId()
+	    	    clerk.getId()
 	    	);
 	}
 	
@@ -164,7 +164,7 @@ public class TransactionServiceImpl implements TransactionService{
 
 	@Override
 	public List<PendingTransactionDto> findPendingTransactionsForManager(Integer managerId) {
-        return transactionDao.findPendingTransactionsForManager(
+        return transactionDao.findAllPendingTransactionsForManager(
                 TransactionStatus.PENDING,
                 managerId
         );

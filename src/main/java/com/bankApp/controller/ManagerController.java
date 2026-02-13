@@ -58,7 +58,7 @@ public class ManagerController {
 	        @PathVariable Integer id,
 	        @RequestBody Manager manager) {
 
-	    manager.setManagerId(id);
+	    manager.setId(id);
 	    managerService.updateManager(manager);
 	}
 	

@@ -5,7 +5,11 @@ import java.math.BigDecimal;
 public class WithdrawRequest {
 	private BigDecimal amount;
 	private Integer clerkId;
-
+	private Integer id;
+	
+	public Integer getId() {
+		return id;
+	}
     public Integer getClerkId() {
 		return clerkId;
 	}

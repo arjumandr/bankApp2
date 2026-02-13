@@ -49,7 +49,7 @@ public class ClerkController {
 	        @PathVariable Integer id,
 	        @RequestBody Clerk clerk) {
 
-	    clerk.setClerkId(id);
+	    clerk.setId(id);
 	    clerkService.updateClerk(clerk);
 	}
 }

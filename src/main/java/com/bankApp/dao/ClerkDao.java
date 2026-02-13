@@ -12,4 +12,5 @@ public interface ClerkDao {
 	void deleteClerk(Integer id);
 	void updateClerk(Clerk clerk);
 	Optional<Clerk> findByClerkName(String username);
+	public Clerk getByUserName(String name);
 }

@@ -12,11 +12,14 @@ import com.bankApp.entities.Manager;
 import com.bankApp.exceptions.BankEmployeeNotFoundException;
 
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.PersistenceException;
 import jakarta.persistence.TypedQuery;
+import jakarta.transaction.Transactional;
 
 @Repository
+@Transactional
 public class ManagerDaoImpl implements ManagerDao {
 	@PersistenceContext
 	private EntityManager em;
@@ -29,6 +32,21 @@ public class ManagerDaoImpl implements ManagerDao {
 		}
 		return manager;
 	}
+	
+	@Override
+	public Manager getByUserName(String username) {
+
+	    String jpql = "SELECT m FROM Manager m WHERE m.name = :username";
+
+	    try {
+	        return em.createQuery(jpql, Manager.class)
+	                .setParameter("username", username)
+	                .getSingleResult();
+	    } catch (NoResultException e) {
+	        return null;
+	    }
+	}
+
 
 	@Override
 	@EntityGraph(attributePaths = {"clerks", "accounts"})
@@ -42,10 +60,10 @@ public class ManagerDaoImpl implements ManagerDao {
 	    // Map to DTOs
 	    return managers.stream()
 	        .map(m -> new ManagerClerkDTO(
-	            m.getManagerId(),
-	            m.getManagerName(),
+	            m.getId(),
+	            m.getName(),
 	            m.getClerks().stream()
-	                .map(c -> new ClerkDTO(c.getClerkId(), c.getClerkName()))
+	                .map(c -> new ClerkDTO(c.getId(), c.getName()))
 	                .toList()
 	        ))
 	        .toList();
@@ -57,7 +75,7 @@ public class ManagerDaoImpl implements ManagerDao {
 		try {
 			em.persist(manager);
 		} catch(PersistenceException ex) {
-			System.out.println("Need to handle gracefully.");
+			ex.printStackTrace();
 		}
 	}
 
@@ -78,17 +96,17 @@ public class ManagerDaoImpl implements ManagerDao {
 //		catch(IllegalArgumentException ex) {
 //			throw new BankEmployeeNotFoundException("Manager not found");
 //		}
-		Manager existing = em.find(Manager.class, manager.getManagerId());
+		Manager existing = em.find(Manager.class, manager.getId());
 
 	    if (existing == null) {
 	        throw new BankEmployeeNotFoundException("Manager not found");
 	    }
 
-	    if (manager.getManagerName() != null)
-	        existing.setManagerName(manager.getManagerName());
+	    if (manager.getName() != null)
+	        existing.setName(manager.getName());
 
-	    if (manager.getManagerEmail() != null)
-	        existing.setManagerEmail(manager.getManagerEmail());
+	    if (manager.getEmail() != null)
+	        existing.setEmail(manager.getEmail());
 	}
 
 //	@Override

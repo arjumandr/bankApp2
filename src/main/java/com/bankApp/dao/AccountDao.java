@@ -11,4 +11,5 @@ public interface AccountDao {
 	public void addAccount(Account account);
 	public void deleteAccount(Integer id);
 	public List<Account> findByManagerManagerId(Integer managerId);
+//	public Account save(Account acc);
 }

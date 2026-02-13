@@ -11,5 +11,5 @@ public interface ClerkService {
 	void addClerk(ClerkCreateRequest clerkreq);
 	void deleteClerk(Integer id);
 	void updateClerk(Clerk clerk);
-
+	public Clerk getByUserName(String name);
 }

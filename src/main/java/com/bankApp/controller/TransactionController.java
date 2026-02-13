@@ -43,14 +43,14 @@ public class TransactionController {
 	    );
 	}
 	
-	@PostMapping(path = "accounts/{accId}/deposit")
-    public DepositTransactionDto deposit(@PathVariable int accId, @RequestBody DepositRequest depositReq) {
-		return transactionService.deposit(accId, depositReq.getAmount(), depositReq.getClerkId());
+	@PostMapping(path = "accounts/deposit")
+    public DepositTransactionDto deposit(@RequestBody DepositRequest depositReq) {
+		return transactionService.deposit(depositReq.getId(), depositReq.getAmount(), depositReq.getClerkId());
     }
 	
-	@PostMapping(path = "accounts/{accId}/withdraw")
-    public WithdrawTransactionDto withdraw(@PathVariable int accId, @RequestBody WithdrawRequest withdrawReq) {
-		return transactionService.withdraw(accId, withdrawReq.getAmount(), withdrawReq.getClerkId());
+	@PostMapping(path = "accounts/withdraw")
+    public WithdrawTransactionDto withdraw(@RequestBody WithdrawRequest withdrawReq) {
+		return transactionService.withdraw(withdrawReq.getId(), withdrawReq.getAmount(), withdrawReq.getClerkId());
     }
 	
 	@GetMapping(path = "accounts/{accId}/getTransaction")
